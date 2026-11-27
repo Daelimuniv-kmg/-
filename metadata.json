@@ -1,0 +1,6 @@
+{
+  "name": "혼술바 모호",
+  "description": "초보자를 위한 밤의 AI 프롬프트 모음 앱 — 사진 합성, 스타일 변환, 캐릭터·포스터",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

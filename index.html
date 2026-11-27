@@ -1,0 +1,2124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>혼술바 모호 — 밤의 AI 프롬프트 모음</title>
+    <meta name="description" content="초보자를 위한 감성 AI 프롬프트 모음 앱 혼술바 모호. 사진 합성, 스타일 변환, 캐릭터·포스터 프롬프트를 한눈에 찾아 복사하세요." />
+    <meta property="og:title" content="혼술바 모호 — 밤의 AI 프롬프트 모음" />
+    <meta property="og:description" content="초보자를 위한 감성 AI 프롬프트 모음 앱 혼술바 모호. 사진 합성, 스타일 변환, 캐릭터·포스터 프롬프트를 한눈에 찾아 복사하세요." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-night: #0b0d14;
+        --bg-elevated: #131722;
+        --bg-card: #161b27;
+        --bg-card-hover: #1b2130;
+        --bg-modal: #121621;
+        --bg-input: #0e111a;
+        --border-hairline: rgba(242, 201, 125, 0.14);
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --border-focus: rgba(242, 201, 125, 0.55);
+        --text-ivory: #efece4;
+        --text-silver: #a7a49b;
+        --text-muted: #76746e;
+        --moon-gold: #f2c97d;
+        --moon-gold-hover: #f8d898;
+        --moon-soft: #d9b574;
+        --moon-ink: #12141c;
+        --danger: #e27878;
+        --danger-bg: rgba(226, 120, 120, 0.12);
+        --danger-border: rgba(226, 120, 120, 0.34);
+        --font-serif: 'Noto Serif KR', Georgia, serif;
+        --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg-night);
+        color: var(--text-ivory);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.6;
+        letter-spacing: 0.01em;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Subtle nocturnal moonlight atmosphere via pure CSS gradients */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 84% 8%, rgba(242, 201, 125, 0.11) 0%, rgba(242, 201, 125, 0.03) 26%, transparent 56%),
+          radial-gradient(circle at 15% 85%, rgba(92, 114, 168, 0.07) 0%, transparent 45%);
+        z-index: 0;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .app-shell {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Top Bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(11, 13, 20, 0.86);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 70px;
+        padding: 12px 0;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text-ivory);
+        font-family: var(--font-serif);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .crescent-mark {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        box-shadow: inset -6px -3px 0 0 var(--moon-gold);
+        transform: rotate(-18deg);
+        flex-shrink: 0;
+      }
+
+      .search-zone {
+        flex: 1;
+        max-width: 440px;
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 14px;
+        font-size: 14px;
+        color: var(--text-muted);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 42px;
+        padding: 0 38px 0 38px;
+        background: var(--bg-input);
+        color: var(--text-ivory);
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+      }
+
+      .search-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--border-focus);
+        box-shadow: 0 0 0 3px rgba(242, 201, 125, 0.12);
+      }
+
+      .search-clear {
+        position: absolute;
+        right: 8px;
+        width: 28px;
+        height: 28px;
+        border: none;
+        background: transparent;
+        color: var(--text-silver);
+        border-radius: 6px;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+
+      .search-clear.visible {
+        display: inline-flex;
+      }
+
+      .search-clear:hover {
+        color: var(--text-ivory);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .btn-auth {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--border-hairline);
+        background: rgba(242, 201, 125, 0.08);
+        color: var(--moon-gold);
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+      }
+
+      .btn-auth:hover {
+        background: rgba(242, 201, 125, 0.16);
+        border-color: rgba(242, 201, 125, 0.35);
+      }
+
+      .btn-logout {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: transparent;
+        color: var(--text-silver);
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+      }
+
+      .btn-logout:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-ivory);
+      }
+
+      .btn-auth:focus-visible,
+      .btn-logout:focus-visible,
+      .filter-btn:focus-visible,
+      .btn-copy:focus-visible,
+      .btn-edit:focus-visible,
+      .btn-delete:focus-visible,
+      .btn-close:focus-visible,
+      .btn-primary:focus-visible,
+      .btn-secondary:focus-visible,
+      .btn-danger:focus-visible {
+        outline: 2px solid var(--moon-gold);
+        outline-offset: 2px;
+      }
+
+      /* Hero Intro Strip */
+      .hero-section {
+        padding: 40px 0 28px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .hero-layout {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .hero-copy {
+        max-width: 640px;
+      }
+
+      .hero-kicker {
+        margin: 0 0 10px;
+        font-size: 13px;
+        color: var(--moon-soft);
+        letter-spacing: 0.04em;
+      }
+
+      .hero-title {
+        margin: 0 0 10px;
+        font-family: var(--font-serif);
+        font-size: clamp(1.75rem, 3vw, 2.35rem);
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        color: var(--text-ivory);
+        text-wrap: balance;
+      }
+
+      .hero-desc {
+        margin: 0;
+        font-size: 15px;
+        color: var(--text-silver);
+        line-height: 1.65;
+      }
+
+      .lunar-ornament {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 16px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: 12px;
+        flex-shrink: 0;
+      }
+
+      .lunar-orb {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #fbe3a6 0%, #e5b762 65%, #997434 100%);
+        box-shadow: 0 0 22px rgba(242, 201, 125, 0.25);
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .lunar-orb::after {
+        content: '';
+        position: absolute;
+        top: 6px;
+        right: 7px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(130, 92, 32, 0.18);
+      }
+
+      .lunar-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .lunar-stats-label {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .lunar-stats-value {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-ivory);
+      }
+
+      /* Admin Menu Section (Visible ONLY for authenticated admin) */
+      .admin-section {
+        padding-top: 28px;
+      }
+
+      .admin-panel {
+        padding: 24px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+      }
+
+      .admin-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .admin-title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .admin-heading {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--text-ivory);
+      }
+
+      .admin-account {
+        margin: 0;
+        font-size: 13px;
+        color: var(--moon-soft);
+      }
+
+      .admin-list {
+        display: flex;
+        flex-direction: column;
+        margin-top: 12px;
+      }
+
+      .admin-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .admin-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .admin-row-info {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .admin-row-index {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+
+      .admin-row-title {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--text-ivory);
+      }
+
+      .admin-row-meta {
+        font-size: 12.5px;
+        color: var(--moon-soft);
+      }
+
+      .admin-row-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .admin-empty {
+        margin: 16px 0 0;
+        font-size: 14px;
+        color: var(--text-silver);
+      }
+
+      /* Filter Toolbar */
+      .toolbar {
+        padding: 24px 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .filter-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        min-height: 40px;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-silver);
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+      }
+
+      .filter-btn:hover {
+        color: var(--text-ivory);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .filter-btn.active {
+        background: var(--moon-gold);
+        color: var(--moon-ink);
+        font-weight: 600;
+      }
+
+      .result-meta {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Prompt Grid */
+      .main-content {
+        flex: 1;
+        padding-bottom: 64px;
+      }
+
+      .prompt-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .prompt-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        cursor: pointer;
+        transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+      }
+
+      .prompt-card:hover {
+        transform: translateY(-2px);
+        background: var(--bg-card-hover);
+        border-color: rgba(242, 201, 125, 0.34);
+      }
+
+      .card-top {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--moon-soft);
+      }
+
+      .card-index {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+      }
+
+      .card-sep {
+        color: var(--text-muted);
+      }
+
+      .card-category {
+        font-weight: 500;
+        color: var(--moon-soft);
+      }
+
+      .card-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--text-ivory);
+        text-wrap: balance;
+      }
+
+      .card-preview {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--text-silver);
+        white-space: pre-line;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        word-break: keep-all;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .card-hint {
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+
+      .card-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .btn-copy {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 9px;
+        border: 1px solid rgba(242, 201, 125, 0.32);
+        background: rgba(242, 201, 125, 0.1);
+        color: var(--moon-gold);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+      }
+
+      .btn-copy:hover,
+      .btn-copy.copied {
+        background: var(--moon-gold);
+        color: var(--moon-ink);
+        border-color: var(--moon-gold);
+      }
+
+      .btn-edit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: 9px;
+        border: 1px solid var(--border-subtle);
+        background: transparent;
+        color: var(--text-silver);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+      }
+
+      .btn-edit:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-ivory);
+      }
+
+      .btn-delete {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: 9px;
+        border: 1px solid var(--danger-border);
+        background: var(--danger-bg);
+        color: var(--danger);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+      }
+
+      .btn-delete:hover {
+        background: rgba(226, 120, 120, 0.22);
+        color: #f3a6a6;
+      }
+
+      /* Empty / Loading / Error states */
+      .state-panel {
+        padding: 56px 24px;
+        text-align: center;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+      }
+
+      .state-emoji {
+        font-size: 30px;
+        margin-bottom: 12px;
+      }
+
+      .state-title {
+        margin: 0 0 6px;
+        font-family: var(--font-serif);
+        font-size: 18px;
+        color: var(--text-ivory);
+      }
+
+      .state-desc {
+        margin: 0;
+        font-size: 14px;
+        color: var(--text-silver);
+      }
+
+      /* Modal Overlay */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(5, 7, 12, 0.78);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 780px;
+        max-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-modal);
+        border: 1px solid var(--border-hairline);
+        border-radius: 16px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        overflow: hidden;
+        animation: modalIn 180ms var(--ease-out);
+      }
+
+      .modal-dialog--narrow {
+        max-width: 440px;
+      }
+
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px) scale(0.99);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 24px 18px;
+        border-bottom: 1px solid var(--border-subtle);
+        flex-shrink: 0;
+      }
+
+      .modal-meta {
+        font-size: 13px;
+        color: var(--moon-soft);
+        margin-bottom: 6px;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--text-ivory);
+      }
+
+      .btn-close {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: transparent;
+        color: var(--text-silver);
+        font-size: 18px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+      }
+
+      .btn-close:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-ivory);
+      }
+
+      .modal-body {
+        padding: 24px;
+        overflow-y: auto;
+        flex: 1;
+        overscroll-behavior: contain;
+      }
+
+      .modal-body::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .modal-body::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .modal-body::-webkit-scrollbar-thumb {
+        background: rgba(242, 201, 125, 0.22);
+        border-radius: 999px;
+      }
+
+      .prompt-full-text {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-size: 15.5px;
+        line-height: 1.8;
+        color: var(--text-ivory);
+        white-space: pre-wrap;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+
+      .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 24px;
+        border-top: 1px solid var(--border-subtle);
+        background: rgba(11, 13, 20, 0.6);
+        flex-shrink: 0;
+      }
+
+      .modal-char-count {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+
+      .modal-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 42px;
+        padding: 9px 20px;
+        border: none;
+        border-radius: 10px;
+        background: var(--moon-gold);
+        color: var(--moon-ink);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease-out);
+      }
+
+      .btn-primary:hover {
+        background: var(--moon-gold-hover);
+      }
+
+      .btn-primary:disabled,
+      .btn-danger:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 9px 18px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        background: transparent;
+        color: var(--text-silver);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-ivory);
+      }
+
+      .btn-danger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 9px 20px;
+        border: 1px solid var(--danger-border);
+        border-radius: 10px;
+        background: #b94848;
+        color: #fff6f6;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease-out);
+      }
+
+      .btn-danger:hover {
+        background: #cc5555;
+      }
+
+      /* Form inside Editor Modal */
+      .form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-silver);
+      }
+
+      .form-control,
+      .form-textarea {
+        width: 100%;
+        padding: 11px 14px;
+        background: var(--bg-input);
+        color: var(--text-ivory);
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        font-family: var(--font-sans);
+        font-size: 14.5px;
+        line-height: 1.65;
+        transition: border-color 150ms var(--ease-out);
+      }
+
+      .form-textarea {
+        min-height: 360px;
+        resize: vertical;
+        white-space: pre-wrap;
+      }
+
+      .form-control:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--border-focus);
+      }
+
+      .form-error {
+        margin: 0;
+        font-size: 13px;
+        color: var(--danger);
+        min-height: 20px;
+      }
+
+      .delete-message {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--text-silver);
+      }
+
+      .delete-target-title {
+        color: var(--text-ivory);
+        font-weight: 600;
+      }
+
+      /* Toast notification */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        transform: translateX(-50%) translateY(16px);
+        z-index: 80;
+        padding: 11px 20px;
+        border-radius: 10px;
+        background: var(--moon-gold);
+        color: var(--moon-ink);
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      }
+
+      .toast.toast-error {
+        background: #c95252;
+        color: #fff6f6;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Quiet Footer */
+      .site-footer {
+        padding: 24px 0 32px;
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      /* Responsive */
+      @media (max-width: 820px) {
+        .prompt-grid {
+          grid-template-columns: 1fr;
+        }
+        .topbar-inner {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .search-zone {
+          order: 3;
+          max-width: 100%;
+          flex-basis: 100%;
+        }
+        .lunar-ornament {
+          display: none;
+        }
+        .hero-section {
+          padding: 28px 0 22px;
+        }
+        .admin-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="container topbar-inner">
+          <a href="#" class="brand-link" aria-label="혼술바 모호 홈">
+            <span class="crescent-mark" aria-hidden="true"></span>
+            <span>혼술바 모호</span>
+          </a>
+
+          <div class="search-zone">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="제목이나 프롬프트 내용으로 검색해 보세요"
+              aria-label="프롬프트 검색"
+            />
+            <button
+              id="searchClearBtn"
+              class="search-clear"
+              type="button"
+              aria-label="검색어 지우기"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="topbar-actions">
+            <button id="adminLoginBtn" class="btn-auth" type="button">
+              <span>관리자 로그인</span>
+            </button>
+            <button id="adminMenuToggleBtn" class="btn-auth" type="button" hidden>
+              <span>관리자 메뉴</span>
+            </button>
+            <button id="adminLogoutBtn" class="btn-logout" type="button" hidden>
+              <span>로그아웃</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero-section">
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <p class="hero-kicker">🌙 밤이 깊을수록 선명해지는 작업실</p>
+            <h1 class="hero-title">달빛 아래 차분히 꺼내 쓰는 AI 프롬프트 모음</h1>
+            <p class="hero-desc">
+              처음 시작하는 분도 바로 활용할 수 있도록 사진 합성, 스타일 변환, 캐릭터·포스터 프롬프트를 정갈하게 담았습니다. 원하는 카드를 눌러 전문을 읽거나 바로 복사해 보세요.
+            </p>
+          </div>
+
+          <div class="lunar-ornament" aria-label="저장된 프롬프트 수">
+            <div class="lunar-orb" aria-hidden="true"></div>
+            <div class="lunar-stats">
+              <span class="lunar-stats-label">모호의 메뉴판</span>
+              <span id="totalCountDisplay" class="lunar-stats-value">불러오는 중...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Menu (Visible only when signed in as verified admin) -->
+      <section id="adminSection" class="admin-section" hidden>
+        <div class="container">
+          <div class="admin-panel">
+            <div class="admin-header">
+              <div class="admin-title-group">
+                <h2 class="admin-heading">관리자 메뉴</h2>
+                <p id="adminAccountText" class="admin-account"></p>
+              </div>
+              <button id="openAddPromptBtn" class="btn-primary" type="button">
+                <span>+ 프롬프트 추가</span>
+              </button>
+            </div>
+            <div id="adminListContainer" class="admin-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <main class="main-content">
+        <div class="container">
+          <div class="toolbar">
+            <div id="filterGroup" class="filter-group" role="tablist" aria-label="프롬프트 분류">
+              <button class="filter-btn active" type="button" data-category="전체" role="tab" aria-selected="true">전체</button>
+              <button class="filter-btn" type="button" data-category="사진 합성" role="tab" aria-selected="false">사진 합성</button>
+              <button class="filter-btn" type="button" data-category="스타일 변환" role="tab" aria-selected="false">스타일 변환</button>
+              <button class="filter-btn" type="button" data-category="캐릭터·포스터" role="tab" aria-selected="false">캐릭터·포스터</button>
+            </div>
+            <div id="resultMeta" class="result-meta"></div>
+          </div>
+
+          <div id="promptContainer" aria-live="polite"></div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <span>🌙 혼술바 모호 · 밤의 AI 프롬프트 아카이브</span>
+          <span>원하는 프롬프트를 복사해 그대로 붙여넣어 보세요</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Prompt Detail Modal -->
+    <div id="detailModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <div id="detailModalCategory" class="modal-meta"></div>
+            <h2 id="detailModalTitle" class="modal-title"></h2>
+          </div>
+          <button id="detailCloseBtn" class="btn-close" type="button" aria-label="창 닫기">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <p id="detailModalContent" class="prompt-full-text"></p>
+        </div>
+
+        <div class="modal-footer">
+          <span id="detailCharCount" class="modal-char-count"></span>
+          <div class="modal-actions">
+            <button id="detailCloseFooterBtn" class="btn-secondary" type="button">닫기</button>
+            <button id="detailCopyBtn" class="btn-primary" type="button">복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Add / Edit Prompt Modal -->
+    <div id="editorModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <div id="editorModalKicker" class="modal-meta">관리자 메뉴</div>
+            <h2 id="editorModalTitle" class="modal-title">프롬프트 추가하기</h2>
+          </div>
+          <button id="editorCloseBtn" class="btn-close" type="button" aria-label="창 닫기">✕</button>
+        </div>
+
+        <form id="editorPromptForm" class="modal-body form-stack" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="editorTitle">제목 (최대 100자)</label>
+            <input
+              id="editorTitle"
+              class="form-control"
+              type="text"
+              maxlength="100"
+              placeholder="프롬프트 제목을 한 줄로 입력해 주세요"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="editorCategory">분류</label>
+            <select id="editorCategory" class="form-control" required>
+              <option value="사진 합성">사진 합성</option>
+              <option value="스타일 변환">스타일 변환</option>
+              <option value="캐릭터·포스터">캐릭터·포스터</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="editorContent">내용 (붙여넣은 긴 글의 줄바꿈이 그대로 저장됩니다 · 최대 10,000자)</label>
+            <textarea
+              id="editorContent"
+              class="form-textarea"
+              rows="15"
+              maxlength="10000"
+              placeholder="프롬프트 전체 내용을 입력하거나 붙여넣어 주세요."
+              required
+            ></textarea>
+          </div>
+
+          <p id="editorFormError" class="form-error" role="alert"></p>
+        </form>
+
+        <div class="modal-footer">
+          <span id="editorContentCount" class="modal-char-count">0 / 10,000자</span>
+          <div class="modal-actions">
+            <button id="editorCancelBtn" class="btn-secondary" type="button">취소</button>
+            <button id="editorSubmitBtn" class="btn-primary" type="submit" form="editorPromptForm">저장하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Delete Confirmation Modal -->
+    <div id="deleteModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal-dialog modal-dialog--narrow">
+        <div class="modal-header">
+          <div>
+            <div class="modal-meta">프롬프트 삭제</div>
+            <h2 id="deleteModalTitle" class="modal-title">정말 삭제할까요?</h2>
+          </div>
+          <button id="deleteCloseBtn" class="btn-close" type="button" aria-label="창 닫기">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <p id="deleteModalDesc" class="delete-message"></p>
+        </div>
+
+        <div class="modal-footer">
+          <span class="modal-char-count"></span>
+          <div class="modal-actions">
+            <button id="deleteCancelBtn" class="btn-secondary" type="button">취소</button>
+            <button id="deleteConfirmBtn" class="btn-danger" type="button">삭제</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">복사됐어요!</div>
+
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        signOut,
+        onAuthStateChanged
+      } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+      import {
+        getFirestore,
+        collection,
+        doc,
+        getDocFromServer,
+        addDoc,
+        updateDoc,
+        deleteDoc,
+        onSnapshot,
+        query,
+        orderBy,
+        serverTimestamp
+      } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+      const ADMIN_EMAIL = 'kimmigun0607@gmail.com';
+      const VALID_CATEGORIES = ['사진 합성', '스타일 변환', '캐릭터·포스터'];
+
+      // Firebase configuration provisioned for 혼술바 모호
+      const firebaseConfig = {
+        projectId: 'perfect-passkey-xbvhw',
+        appId: '1:84961157766:web:5c180433bb5baa26372707',
+        apiKey: 'AIzaSyC5XJ6qowDGMujzse1gy5R2kBsRsGeTyY4',
+        authDomain: 'perfect-passkey-xbvhw.firebaseapp.com',
+        firestoreDatabaseId: 'ai-studio-ce7d5505-12ad-4201-9898-e6353257d9fe',
+        storageBucket: 'perfect-passkey-xbvhw.firebasestorage.app',
+        messagingSenderId: '84961157766',
+        measurementId: '',
+        oAuthClientId: '84961157766-klfd3fdsbbsqpoqs0rh6m9f6d7m7v4br.apps.googleusercontent.com',
+        recaptchaSiteKey: ''
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+      const googleProvider = new GoogleAuthProvider();
+      googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+      const OperationType = {
+        CREATE: 'create',
+        UPDATE: 'update',
+        DELETE: 'delete',
+        LIST: 'list',
+        GET: 'get',
+        WRITE: 'write'
+      };
+
+      function handleFirestoreError(error, operationType, path) {
+        const currentUser = auth.currentUser;
+        const errInfo = {
+          error: error instanceof Error ? error.message : String(error),
+          authInfo: {
+            userId: currentUser?.uid ?? null,
+            email: currentUser?.email ?? null,
+            emailVerified: currentUser?.emailVerified ?? null,
+            isAnonymous: currentUser?.isAnonymous ?? null,
+            tenantId: currentUser?.tenantId ?? null,
+            providerInfo:
+              currentUser?.providerData?.map((provider) => ({
+                providerId: provider.providerId,
+                email: provider.email
+              })) || []
+          },
+          operationType,
+          path
+        };
+        console.error('Firestore Error: ', JSON.stringify(errInfo));
+        return new Error(JSON.stringify(errInfo));
+      }
+
+      async function testConnection() {
+        try {
+          await getDocFromServer(doc(db, 'test', 'connection'));
+        } catch (error) {
+          if (error instanceof Error && error.message.includes('the client is offline')) {
+            console.error('Please check your Firebase configuration.');
+          }
+        }
+      }
+
+      // App state
+      let allPrompts = [];
+      let activeCategory = '전체';
+      let searchQuery = '';
+      let currentModalPrompt = null;
+      let editingPromptId = null;
+      let deletingPrompt = null;
+      let isAdminUser = false;
+      let isAdminMenuOpen = true;
+      let isLoading = true;
+      let loadError = null;
+      let toastTimer = null;
+
+      // DOM elements
+      const promptContainer = document.getElementById('promptContainer');
+      const searchInput = document.getElementById('searchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+      const filterGroup = document.getElementById('filterGroup');
+      const resultMeta = document.getElementById('resultMeta');
+      const totalCountDisplay = document.getElementById('totalCountDisplay');
+
+      const adminLoginBtn = document.getElementById('adminLoginBtn');
+      const adminMenuToggleBtn = document.getElementById('adminMenuToggleBtn');
+      const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+      const adminSection = document.getElementById('adminSection');
+      const adminAccountText = document.getElementById('adminAccountText');
+      const adminListContainer = document.getElementById('adminListContainer');
+      const openAddPromptBtn = document.getElementById('openAddPromptBtn');
+
+      const detailModalBackdrop = document.getElementById('detailModalBackdrop');
+      const detailModalCategory = document.getElementById('detailModalCategory');
+      const detailModalTitle = document.getElementById('detailModalTitle');
+      const detailModalContent = document.getElementById('detailModalContent');
+      const detailCharCount = document.getElementById('detailCharCount');
+      const detailCopyBtn = document.getElementById('detailCopyBtn');
+      const detailCloseBtn = document.getElementById('detailCloseBtn');
+      const detailCloseFooterBtn = document.getElementById('detailCloseFooterBtn');
+
+      const editorModalBackdrop = document.getElementById('editorModalBackdrop');
+      const editorModalKicker = document.getElementById('editorModalKicker');
+      const editorModalTitle = document.getElementById('editorModalTitle');
+      const editorCloseBtn = document.getElementById('editorCloseBtn');
+      const editorCancelBtn = document.getElementById('editorCancelBtn');
+      const editorPromptForm = document.getElementById('editorPromptForm');
+      const editorTitleInput = document.getElementById('editorTitle');
+      const editorCategorySelect = document.getElementById('editorCategory');
+      const editorContentInput = document.getElementById('editorContent');
+      const editorContentCount = document.getElementById('editorContentCount');
+      const editorFormError = document.getElementById('editorFormError');
+      const editorSubmitBtn = document.getElementById('editorSubmitBtn');
+
+      const deleteModalBackdrop = document.getElementById('deleteModalBackdrop');
+      const deleteCloseBtn = document.getElementById('deleteCloseBtn');
+      const deleteCancelBtn = document.getElementById('deleteCancelBtn');
+      const deleteConfirmBtn = document.getElementById('deleteConfirmBtn');
+      const deleteModalDesc = document.getElementById('deleteModalDesc');
+
+      const toastEl = document.getElementById('toast');
+
+      function showToast(message = '복사됐어요!', isError = false) {
+        toastEl.textContent = message;
+        toastEl.classList.toggle('toast-error', isError);
+        toastEl.classList.add('show');
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, isError ? 3000 : 2000);
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {
+          // Fall back to textarea copy inside restricted iframe environments
+        }
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (_) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      function isAuthorizedAdmin(user) {
+        return Boolean(
+          user &&
+          user.email &&
+          user.email.toLowerCase() === ADMIN_EMAIL &&
+          user.emailVerified === true
+        );
+      }
+
+      function updateAdminUI() {
+        adminLoginBtn.hidden = isAdminUser;
+        adminMenuToggleBtn.hidden = !isAdminUser;
+        adminLogoutBtn.hidden = !isAdminUser;
+        adminSection.hidden = !(isAdminUser && isAdminMenuOpen);
+
+        if (isAdminUser) {
+          adminAccountText.textContent = `${ADMIN_EMAIL} · 관리자 로그인됨`;
+          renderAdminList();
+        } else {
+          adminListContainer.innerHTML = '';
+        }
+      }
+
+      function renderAdminList() {
+        if (!isAdminUser) return;
+        adminListContainer.innerHTML = '';
+
+        if (allPrompts.length === 0) {
+          const emptyMsg = document.createElement('p');
+          emptyMsg.className = 'admin-empty';
+          emptyMsg.textContent = '아직 등록된 프롬프트가 없습니다. 위 버튼을 눌러 새 프롬프트를 추가해 보세요.';
+          adminListContainer.appendChild(emptyMsg);
+          return;
+        }
+
+        allPrompts.forEach((promptItem, idx) => {
+          const row = document.createElement('div');
+          row.className = 'admin-row';
+
+          const info = document.createElement('div');
+          info.className = 'admin-row-info';
+
+          const idxSpan = document.createElement('span');
+          idxSpan.className = 'admin-row-index';
+          idxSpan.textContent = String(idx + 1).padStart(2, '0');
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'admin-row-title';
+          titleSpan.textContent = promptItem.title;
+
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'admin-row-meta';
+          metaSpan.textContent = `${promptItem.category} · ${promptItem.content.length.toLocaleString('ko-KR')}자`;
+
+          info.append(idxSpan, titleSpan, metaSpan);
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-row-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn-edit';
+          editBtn.textContent = '수정';
+          editBtn.addEventListener('click', () => openEditModal(promptItem));
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'btn-delete';
+          deleteBtn.textContent = '삭제';
+          deleteBtn.addEventListener('click', () => openDeleteModal(promptItem));
+
+          actions.append(editBtn, deleteBtn);
+          row.append(info, actions);
+          adminListContainer.appendChild(row);
+        });
+      }
+
+      function getFilteredPrompts() {
+        const keyword = searchQuery.trim().toLowerCase();
+        return allPrompts.filter((item) => {
+          const matchesCategory = activeCategory === '전체' || item.category === activeCategory;
+          if (!matchesCategory) return false;
+          if (!keyword) return true;
+          const inTitle = (item.title || '').toLowerCase().includes(keyword);
+          const inContent = (item.content || '').toLowerCase().includes(keyword);
+          return inTitle || inContent;
+        });
+      }
+
+      function render() {
+        totalCountDisplay.textContent = isLoading ? '불러오는 중...' : `${allPrompts.length}개의 프롬프트`;
+
+        if (isAdminUser) {
+          renderAdminList();
+        }
+
+        if (loadError) {
+          resultMeta.textContent = '';
+          promptContainer.innerHTML = `
+            <div class="state-panel">
+              <div class="state-emoji" aria-hidden="true">🕯️</div>
+              <h2 class="state-title">프롬프트를 불러오지 못했어요</h2>
+              <p class="state-desc">잠시 후 페이지를 새로고침해 주세요.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (isLoading) {
+          resultMeta.textContent = '';
+          promptContainer.innerHTML = `
+            <div class="state-panel">
+              <div class="state-emoji" aria-hidden="true">🌙</div>
+              <h2 class="state-title">밤의 메뉴판을 펼치는 중이에요</h2>
+              <p class="state-desc">저장된 프롬프트를 차례대로 불러오고 있습니다.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const filtered = getFilteredPrompts();
+        resultMeta.textContent = `표시 중 ${filtered.length} / 전체 ${allPrompts.length}`;
+
+        if (filtered.length === 0) {
+          promptContainer.innerHTML = `
+            <div class="state-panel">
+              <div class="state-emoji" aria-hidden="true">🥃</div>
+              <h2 class="state-title">조건에 맞는 프롬프트가 없어요</h2>
+              <p class="state-desc">검색어를 지우거나 다른 분류를 선택해 보세요.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'prompt-grid';
+
+        filtered.forEach((promptItem) => {
+          const globalIndex = allPrompts.findIndex((p) => p.id === promptItem.id);
+          const orderNum = String((globalIndex >= 0 ? globalIndex : 0) + 1).padStart(2, '0');
+
+          const card = document.createElement('article');
+          card.className = 'prompt-card';
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `${promptItem.title} 전체 내용 보기`);
+
+          const top = document.createElement('div');
+          top.className = 'card-top';
+
+          const meta = document.createElement('div');
+          meta.className = 'card-meta';
+
+          const idxSpan = document.createElement('span');
+          idxSpan.className = 'card-index';
+          idxSpan.textContent = orderNum;
+
+          const sepSpan = document.createElement('span');
+          sepSpan.className = 'card-sep';
+          sepSpan.setAttribute('aria-hidden', 'true');
+          sepSpan.textContent = '·';
+
+          const catSpan = document.createElement('span');
+          catSpan.className = 'card-category';
+          catSpan.textContent = promptItem.category;
+
+          meta.append(idxSpan, sepSpan, catSpan);
+
+          const titleEl = document.createElement('h2');
+          titleEl.className = 'card-title';
+          titleEl.textContent = promptItem.title;
+
+          const previewEl = document.createElement('p');
+          previewEl.className = 'card-preview';
+          previewEl.textContent = promptItem.content;
+
+          top.append(meta, titleEl, previewEl);
+
+          const footer = document.createElement('div');
+          footer.className = 'card-footer';
+
+          const hint = document.createElement('span');
+          hint.className = 'card-hint';
+          hint.textContent = '눌러서 전체 보기';
+
+          const cardActions = document.createElement('div');
+          cardActions.className = 'card-actions';
+
+          if (isAdminUser) {
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn-edit';
+            editBtn.textContent = '수정';
+            editBtn.addEventListener('click', (event) => {
+              event.stopPropagation();
+              openEditModal(promptItem);
+            });
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'btn-delete';
+            deleteBtn.textContent = '삭제';
+            deleteBtn.addEventListener('click', (event) => {
+              event.stopPropagation();
+              openDeleteModal(promptItem);
+            });
+
+            cardActions.append(editBtn, deleteBtn);
+          }
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn-copy';
+          copyBtn.textContent = '복사';
+          copyBtn.addEventListener('click', async (event) => {
+            event.stopPropagation();
+            const ok = await copyText(promptItem.content);
+            if (ok) {
+              copyBtn.classList.add('copied');
+              copyBtn.textContent = '복사됨';
+              showToast('복사됐어요!');
+              setTimeout(() => {
+                copyBtn.classList.remove('copied');
+                copyBtn.textContent = '복사';
+              }, 1600);
+            }
+          });
+
+          cardActions.append(copyBtn);
+          footer.append(hint, cardActions);
+          card.append(top, footer);
+
+          card.addEventListener('click', () => openDetailModal(promptItem));
+          card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              if (event.target === card) {
+                event.preventDefault();
+                openDetailModal(promptItem);
+              }
+            }
+          });
+
+          grid.appendChild(card);
+        });
+
+        promptContainer.innerHTML = '';
+        promptContainer.appendChild(grid);
+      }
+
+      // Detail Modal
+      function openDetailModal(promptItem) {
+        currentModalPrompt = promptItem;
+        detailModalCategory.textContent = promptItem.category;
+        detailModalTitle.textContent = promptItem.title;
+        detailModalContent.textContent = promptItem.content;
+        detailCharCount.textContent = `${promptItem.content.length.toLocaleString('ko-KR')}자`;
+        detailCopyBtn.textContent = '복사';
+        detailModalBackdrop.classList.add('open');
+        const bodyEl = detailModalBackdrop.querySelector('.modal-body');
+        if (bodyEl) bodyEl.scrollTop = 0;
+        detailCloseBtn.focus();
+      }
+
+      function closeDetailModal() {
+        detailModalBackdrop.classList.remove('open');
+        currentModalPrompt = null;
+      }
+
+      // Admin Editor Modal (Add & Edit)
+      function updateEditorCharCount() {
+        const len = editorContentInput.value.length;
+        editorContentCount.textContent = `${len.toLocaleString('ko-KR')} / 10,000자`;
+      }
+
+      function openAddModal() {
+        if (!isAdminUser) return;
+        editingPromptId = null;
+        editorModalKicker.textContent = '관리자 메뉴 · 새 프롬프트';
+        editorModalTitle.textContent = '프롬프트 추가하기';
+        editorSubmitBtn.textContent = '저장하기';
+        editorFormError.textContent = '';
+        editorPromptForm.reset();
+        editorCategorySelect.value = VALID_CATEGORIES[0];
+        updateEditorCharCount();
+        editorModalBackdrop.classList.add('open');
+        editorTitleInput.focus();
+      }
+
+      function openEditModal(promptItem) {
+        if (!isAdminUser) return;
+        editingPromptId = promptItem.id;
+        editorModalKicker.textContent = '관리자 메뉴 · 프롬프트 수정';
+        editorModalTitle.textContent = '프롬프트 수정하기';
+        editorSubmitBtn.textContent = '수정 저장';
+        editorFormError.textContent = '';
+        editorTitleInput.value = promptItem.title || '';
+        editorCategorySelect.value = VALID_CATEGORIES.includes(promptItem.category)
+          ? promptItem.category
+          : VALID_CATEGORIES[0];
+        editorContentInput.value = promptItem.content || '';
+        updateEditorCharCount();
+        editorModalBackdrop.classList.add('open');
+        editorTitleInput.focus();
+      }
+
+      function closeEditorModal() {
+        editorModalBackdrop.classList.remove('open');
+        editingPromptId = null;
+      }
+
+      // Admin Delete Confirmation Modal
+      function openDeleteModal(promptItem) {
+        if (!isAdminUser) return;
+        deletingPrompt = promptItem;
+        deleteModalDesc.innerHTML = '';
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'delete-target-title';
+        titleSpan.textContent = `「${promptItem.title}」`;
+        deleteModalDesc.append(
+          titleSpan,
+          document.createTextNode(' 프롬프트를 삭제하면 다시 되돌릴 수 없습니다. 계속할까요?')
+        );
+        deleteConfirmBtn.disabled = false;
+        deleteConfirmBtn.textContent = '삭제';
+        deleteModalBackdrop.classList.add('open');
+        deleteCancelBtn.focus();
+      }
+
+      function closeDeleteModal() {
+        deleteModalBackdrop.classList.remove('open');
+        deletingPrompt = null;
+      }
+
+      // Auth handlers
+      adminLoginBtn.addEventListener('click', async () => {
+        adminLoginBtn.disabled = true;
+        try {
+          const result = await signInWithPopup(auth, googleProvider);
+          const signedInUser = result.user;
+          if (!isAuthorizedAdmin(signedInUser)) {
+            await signOut(auth);
+            showToast('관리자만 사용할 수 있어요', true);
+          } else {
+            isAdminMenuOpen = true;
+            showToast('관리자로 로그인됐어요!');
+          }
+        } catch (error) {
+          if (
+            error &&
+            error.code !== 'auth/popup-closed-by-user' &&
+            error.code !== 'auth/cancelled-popup-request'
+          ) {
+            showToast('로그인 중 문제가 발생했어요. 다시 시도해 주세요.', true);
+          }
+        } finally {
+          adminLoginBtn.disabled = false;
+        }
+      });
+
+      adminMenuToggleBtn.addEventListener('click', () => {
+        if (!isAdminUser) return;
+        isAdminMenuOpen = !isAdminMenuOpen;
+        updateAdminUI();
+        if (isAdminMenuOpen) {
+          adminSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      adminLogoutBtn.addEventListener('click', async () => {
+        try {
+          await signOut(auth);
+          closeEditorModal();
+          closeDeleteModal();
+          showToast('로그아웃됐어요.');
+        } catch (_) {
+          showToast('로그아웃에 실패했어요.', true);
+        }
+      });
+
+      // Search & Filter listeners
+      searchInput.addEventListener('input', (event) => {
+        searchQuery = event.target.value;
+        searchClearBtn.classList.toggle('visible', searchQuery.length > 0);
+        render();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        searchInput.focus();
+        render();
+      });
+
+      filterGroup.addEventListener('click', (event) => {
+        const btn = event.target.closest('.filter-btn');
+        if (!btn) return;
+        activeCategory = btn.dataset.category;
+        filterGroup.querySelectorAll('.filter-btn').forEach((el) => {
+          const isSelected = el === btn;
+          el.classList.toggle('active', isSelected);
+          el.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+        render();
+      });
+
+      // Detail Modal listeners
+      detailCopyBtn.addEventListener('click', async () => {
+        if (!currentModalPrompt) return;
+        const ok = await copyText(currentModalPrompt.content);
+        if (ok) {
+          detailCopyBtn.textContent = '복사됐어요!';
+          showToast('복사됐어요!');
+          setTimeout(() => {
+            if (detailCopyBtn) detailCopyBtn.textContent = '복사';
+          }, 1600);
+        }
+      });
+
+      detailCloseBtn.addEventListener('click', closeDetailModal);
+      detailCloseFooterBtn.addEventListener('click', closeDetailModal);
+      detailModalBackdrop.addEventListener('click', (event) => {
+        if (event.target === detailModalBackdrop) {
+          closeDetailModal();
+        }
+      });
+
+      // Editor Modal listeners
+      openAddPromptBtn.addEventListener('click', openAddModal);
+      editorCloseBtn.addEventListener('click', closeEditorModal);
+      editorCancelBtn.addEventListener('click', closeEditorModal);
+      editorModalBackdrop.addEventListener('click', (event) => {
+        if (event.target === editorModalBackdrop) {
+          closeEditorModal();
+        }
+      });
+      editorContentInput.addEventListener('input', updateEditorCharCount);
+
+      function isPermissionError(error) {
+        if (!error) return false;
+        const code = error.code || '';
+        const msg = error.message || '';
+        return code === 'permission-denied' || msg.includes('Missing or insufficient permissions');
+      }
+
+      editorPromptForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!isAdminUser) {
+          editorFormError.textContent = '관리자만 할 수 있어요';
+          showToast('관리자만 할 수 있어요', true);
+          return;
+        }
+
+        const title = editorTitleInput.value.trim();
+        const category = editorCategorySelect.value;
+        const content = editorContentInput.value;
+
+        if (!title || title.length > 100) {
+          editorFormError.textContent = '제목을 1~100자 이내로 입력해 주세요.';
+          editorTitleInput.focus();
+          return;
+        }
+        if (!VALID_CATEGORIES.includes(category)) {
+          editorFormError.textContent = '올바른 분류를 선택해 주세요.';
+          return;
+        }
+        if (!content || content.trim().length === 0 || content.length > 10000) {
+          editorFormError.textContent = '내용을 1~10,000자 이내로 입력해 주세요.';
+          editorContentInput.focus();
+          return;
+        }
+
+        editorFormError.textContent = '';
+        editorSubmitBtn.disabled = true;
+        const isEditing = Boolean(editingPromptId);
+        editorSubmitBtn.textContent = isEditing ? '수정 중...' : '저장 중...';
+
+        try {
+          if (isEditing) {
+            const targetId = editingPromptId;
+            await updateDoc(doc(db, 'prompts', targetId), {
+              title,
+              category,
+              content
+            });
+            closeEditorModal();
+            showToast('프롬프트가 수정됐어요!');
+          } else {
+            await addDoc(collection(db, 'prompts'), {
+              title,
+              category,
+              content,
+              createdAt: serverTimestamp()
+            });
+            closeEditorModal();
+            showToast('새 프롬프트가 저장됐어요!');
+          }
+        } catch (error) {
+          if (isPermissionError(error)) {
+            editorFormError.textContent = '관리자만 할 수 있어요';
+            showToast('관리자만 할 수 있어요', true);
+          } else {
+            editorFormError.textContent = '저장에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+          }
+          handleFirestoreError(
+            error,
+            isEditing ? OperationType.UPDATE : OperationType.CREATE,
+            isEditing ? `prompts/${editingPromptId}` : 'prompts'
+          );
+        } finally {
+          editorSubmitBtn.disabled = false;
+          editorSubmitBtn.textContent = isEditing ? '수정 저장' : '저장하기';
+        }
+      });
+
+      // Delete Modal listeners
+      deleteCloseBtn.addEventListener('click', closeDeleteModal);
+      deleteCancelBtn.addEventListener('click', closeDeleteModal);
+      deleteModalBackdrop.addEventListener('click', (event) => {
+        if (event.target === deleteModalBackdrop) {
+          closeDeleteModal();
+        }
+      });
+
+      deleteConfirmBtn.addEventListener('click', async () => {
+        if (!isAdminUser) {
+          closeDeleteModal();
+          showToast('관리자만 할 수 있어요', true);
+          return;
+        }
+        if (!deletingPrompt) return;
+        const target = deletingPrompt;
+        deleteConfirmBtn.disabled = true;
+        deleteConfirmBtn.textContent = '삭제 중...';
+
+        try {
+          await deleteDoc(doc(db, 'prompts', target.id));
+          if (currentModalPrompt && currentModalPrompt.id === target.id) {
+            closeDetailModal();
+          }
+          closeDeleteModal();
+          showToast('프롬프트가 삭제됐어요.');
+        } catch (error) {
+          if (isPermissionError(error)) {
+            showToast('관리자만 할 수 있어요', true);
+          } else {
+            showToast('삭제에 실패했어요.', true);
+          }
+          handleFirestoreError(error, OperationType.DELETE, `prompts/${target.id}`);
+        } finally {
+          deleteConfirmBtn.disabled = false;
+          deleteConfirmBtn.textContent = '삭제';
+        }
+      });
+
+      // Escape key closes open modals
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          if (deleteModalBackdrop.classList.contains('open')) {
+            closeDeleteModal();
+          } else if (editorModalBackdrop.classList.contains('open')) {
+            closeEditorModal();
+          } else if (detailModalBackdrop.classList.contains('open')) {
+            closeDetailModal();
+          }
+        }
+      });
+
+      // Auth state observer
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          if (isAuthorizedAdmin(user)) {
+            isAdminUser = true;
+            updateAdminUI();
+            render();
+          } else {
+            isAdminUser = false;
+            updateAdminUI();
+            render();
+            await signOut(auth);
+            showToast('관리자만 사용할 수 있어요', true);
+          }
+        } else {
+          isAdminUser = false;
+          updateAdminUI();
+          render();
+        }
+      });
+
+      // Initialize Firestore listener (no automatic sample seeding; preserves existing prompts in creation order)
+      async function init() {
+        updateAdminUI();
+        render();
+        await testConnection();
+
+        const promptsQuery = query(collection(db, 'prompts'), orderBy('createdAt', 'asc'));
+        onSnapshot(
+          promptsQuery,
+          (snapshot) => {
+            allPrompts = snapshot.docs.map((docSnap) => {
+              const data = docSnap.data();
+              return {
+                id: docSnap.id,
+                title: data.title || '',
+                category: data.category || '',
+                content: data.content || '',
+                createdAt: data.createdAt || null
+              };
+            });
+            isLoading = false;
+            loadError = null;
+            render();
+          },
+          (error) => {
+            isLoading = false;
+            loadError = error;
+            render();
+            handleFirestoreError(error, OperationType.LIST, 'prompts');
+          }
+        );
+      }
+
+      init();
+    </script>
+  </body>
+</html>
